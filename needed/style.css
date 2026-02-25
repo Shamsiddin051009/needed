@@ -1,0 +1,119 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #1e293b);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card{
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05); /* Полупрозрачное стекло */
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px); /* Эффект размытия (стекломорфизм) */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.h1{
+    color: white;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+#noBtn {
+    background-color: #ef4444; 
+    color: white;
+    /* ВОТ ЭТА СТРОЧКА — КЛЮЧ К УСПЕХУ */
+    position: absolute; 
+    /* Добавь это, чтобы она не прилипала к углу в самом начале */
+    transition: 0.1s; 
+}
+
+#yesBtn {
+    background: linear-gradient(45deg, #22c55e, #16a34a); /* Зеленый градиент */
+    color: white;
+    padding: 15px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(34, 197, 94, 0.3); /* Мягкая тень */
+    transition: 0.3s;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1); /* Слегка увеличивается при наведении */
+    box-shadow: 0 15px 30px rgba(34, 197, 94, 0.5);
+}
+
+#yesBtn:active {
+    transform: scale(0.95); /* Эффект нажатия */
+}
+
+button{
+    padding: 15px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor:pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.8rem; /* Уменьшаем шрифт для телефона */
+    }
+    .card {
+        padding: 30px 20px;
+        width: 90%;
+    }
+    button {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .card {
+        width: 90%;
+        padding: 30px 15px;
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+    #yesBtn, #noBtn {
+        padding: 10px 25px;
+        font-size: 16px;
+    }
+}
